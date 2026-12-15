@@ -1,49 +1,49 @@
 # workbench-spec
 
-Public specifications for a local-first knowledge workbench.
+个人知识工作台的公开规范仓库。
 
-This repository is being published in stages. The current commit is a **skeleton**: the top-level design and sanitized rules will be added after review.
+本仓库分阶段发布。当前是**骨架版本**：先展示仓库结构和总体定位，顶层设计与脱敏后的规范内容会在后续批次提交。
 
-## Scope
+## 范围
 
-- source intake, indexing and retrieval contracts;
-- workbench shell and module adapter contracts;
-- library-level data boundaries and versioning rules;
-- public/private profile interfaces and templates.
+- 外部源入库、索引与检索规范；
+- 工作台壳与模块适配器契约；
+- 库级数据边界与版本化规则；
+- 公开/私有 profile 接口与模板。
 
-Not included:
+不包含：
 
-- private records, personal data or user profiles;
-- source files, page images or excerpts;
-- project-specific domains, vendor data or internal paths.
+- 私有记录、个人数据或用户画像；
+- 原始文件、页图或长摘录；
+- 具体项目领域、供应商数据、内部路径或私有书源。
 
-## Layout
+## 目录
 
 ```text
-docs/                 top-level design (pending sanitized release)
+docs/                 顶层设计（脱敏后发布）
 specs/
-  source/             source lifecycle and indexing specs
-  workbench/          workbench shell and adapter specs
-  library/            library-level rules
+  source/             外部源生命周期与索引规范
+  workbench/          工作台壳与适配器规范
+  library/            库级规则
 schemas/
-  source/             generic source schemas
-  workbench/          workbench/adapter schemas
+  source/             通用外部源 schema
+  workbench/          工作台/适配器 schema
 templates/
-  domain-profile/     profile template
-  source-candidate/   source candidate template
-  module-adapter/     module adapter template
-changes/              public change requests
-profiles/example/     example profile placeholder
+  domain-profile/     领域 profile 模板
+  source-candidate/   源候选模板
+  module-adapter/     模块适配器模板
+changes/              公开变更单
+profiles/example/     示例 profile 占位
 ```
 
-Empty directories are tracked with `.gitkeep`.
+空目录用 `.gitkeep` 占位。
 
-## Status
+## 当前状态
 
-- repository skeleton: ready;
-- top-level design: later, after sanitization;
-- source/workbench/library specs: later, in sanitized batches.
+- 仓库骨架：已就绪；
+- 顶层设计：待脱敏后发布；
+- source/workbench/library 规范：后续分批脱敏迁入。
 
-## Appearing in the first public commit
+## 首次公开提交
 
-Only this README and the folder structure. This keeps the initial repository clean and makes the public presentation reviewable before any internal material is added.
+首次只包含本 README 和目录结构，先确认公开仓库的呈现方式，再推进正式内容。
