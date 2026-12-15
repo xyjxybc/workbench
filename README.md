@@ -1,49 +1,67 @@
-# workbench-spec
+# workbench
 
-个人知识工作台的公开规范仓库。
+个人知识工作台的公开基础仓库。
 
-本仓库分阶段发布。当前是**骨架版本**：先展示仓库结构和总体定位，顶层设计与脱敏后的规范内容会在后续批次提交。
+本仓库分阶段发布。当前是**根目录骨架版本**：只包含 README 和与真实工作区一致的空目录结构；顶层设计、规范正文和数据边界文件会在脱敏后分批加入。
 
-## 范围
+## 根目录结构
 
-- 外部源入库、索引与检索规范；
-- 工作台壳与模块适配器契约；
-- 库级数据边界与版本化规则；
-- 公开/私有 profile 接口与模板。
+```text
+archive/      冷存：项目/会话归档
+dev/          临时讨论、测试数据、开发构建
+external/     外部源（公开仓库只留空结构）
+inbox/        待归档候选
+internal/     内部工作状态、会话与报告
+projects/     活跃项目
+system/       配置、规范、模板、基础设施
+tools/        工具入口
+tmp/          可清空临时区
+.trash/       回收站（公开仓库只留空结构）
+```
+
+`system/` 下预先保留：
+
+```text
+system/config/    公共配置
+system/lib/       通用实现
+system/modules/   模块
+system/spec/      公共规范
+system/log/       运行日志
+system/index/     可重建索引
+```
+
+空目录用 `.gitkeep` 占位。
+
+## 公开 / 私有边界
+
+公开仓库只放：
+
+- 根目录结构；
+- README、公共设计与规范；
+- 通用 schema、模板和工具入口。
 
 不包含：
 
 - 私有记录、个人数据或用户画像；
 - 原始文件、页图或长摘录；
-- 具体项目领域、供应商数据、内部路径或私有书源。
+- 具体项目领域、供应商数据、内部路径或私有书源；
+- 运行时的 records、sessions、日志和回收站内容。
 
-## 目录
-
-```text
-docs/                 顶层设计（脱敏后发布）
-specs/
-  source/             外部源生命周期与索引规范
-  workbench/          工作台壳与适配器规范
-  library/            库级规则
-schemas/
-  source/             通用外部源 schema
-  workbench/          工作台/适配器 schema
-templates/
-  domain-profile/     领域 profile 模板
-  source-candidate/   源候选模板
-  module-adapter/     模块适配器模板
-changes/              公开变更单
-profiles/example/     示例 profile 占位
-```
-
-空目录用 `.gitkeep` 占位。
+私有数据通过独立 overlay/指针注入，不进入本仓库历史。
 
 ## 当前状态
 
-- 仓库骨架：已就绪；
+- 根目录骨架：已初始化；
 - 顶层设计：待脱敏后发布；
-- source/workbench/library 规范：后续分批脱敏迁入。
+- public specs：待脱敏后迁入 `system/spec`；
+- 私有 overlay 方案：后续确定。
 
-## 首次公开提交
+## 新设备初始化
 
-首次只包含本 README 和目录结构，先确认公开仓库的呈现方式，再推进正式内容。
+```text
+git clone <repo>
+→ 配置私有 overlay/pointer（可选）
+→ 运行工作台；无私有数据时显示空态和模板
+```
+
+公开仓库本身不包含业务数据，clone 后即可验证目录初始化和空态。
