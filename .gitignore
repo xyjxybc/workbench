@@ -1,0 +1,25 @@
+# 运行时/私有内容只保留空目录占位；内容不进公开仓库
+archive/*
+!archive/.gitkeep
+dev/*
+!dev/.gitkeep
+external/*
+!external/.gitkeep
+inbox/*
+!inbox/.gitkeep
+internal/*
+!internal/.gitkeep
+projects/*
+!projects/.gitkeep
+tmp/*
+!tmp/.gitkeep
+.trash/*
+!.trash/.gitkeep
+system/log/*
+!system/log/.gitkeep
+system/index/*
+!system/index/.gitkeep
+
+# 编辑器
+.DS_Store
+Thumbs.db

@@ -32,6 +32,8 @@ system/index/     可重建索引
 
 空目录用 `.gitkeep` 占位。
 
+`system/log` 是运行日志、`system/index` 是可重建索引；公开仓库只保留空目录，内容由 `.gitignore` 排除。`.github` 不是必需项，当前已移除，等真正需要 Actions 再加。
+
 ## 公开 / 私有边界
 
 公开仓库只放：
