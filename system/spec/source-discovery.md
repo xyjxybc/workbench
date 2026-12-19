@@ -130,7 +130,7 @@ open
 | 顺序 | 渠道 | 自动化 | 说明 |
 |---|---|---|---|
 | 1 | 本地目录/索引 | 自动 | 先看有没有；旧版也记录 |
-| 2 | 官方标准 | 半自动 | 住建部/标准馆/协会；robots 允许才抓 |
+| 2 | 官方标准 | 半自动 | 官方标准发布机构或授权平台（由本地 profile 指定）；robots 允许才抓 |
 | 3 | 权威手册/教材 | 半自动 | 中文优先；出版社/图书馆/课程书单 |
 | 4 | 行业白皮书/厂商 | 半自动 | 设备特定优先厂商 |
 | 5 | 网络推荐/书评 | 人工/半自动 | 只作线索，查作者/版次/目录 |
@@ -162,13 +162,13 @@ open
 
 1. 探测文本层/书签；
 2. 有文本层：抽 TOC/章节；
-3. 无文本层：渲染目录/版权页，OCR 只定位；低置信/复杂版式走视觉；
+3. 书籍无文本层：按 `source-processing.md` §0.1 先整本定位 OCR，用同一文本找目录；非书籍仍只渲染目录/版权页，OCR只定位；低置信/复杂版式走视觉；
 4. **没有 TOC**：按 `source-processing.md` §13 用 outline/标题检测/running header/版权页/外部目录/视觉/人工，标 `toc_method`；
-5. 建 `internal/records/library/index-v2/<source_id>.toc.jsonl` + `.segments.jsonl`；T2 skeleton 必须有 `pdf_page`/`anchor`，summary 按需再补；
+5. 在本地索引目录（路径由本地实现决定）建 `<source_id>.toc.jsonl` + `.segments.jsonl`；T2 skeleton 必须有 `pdf_page`/`anchor`，summary 按需再补；
 6. 生成 source_ref，带 page/section；
 7. need 关闭，记录用了哪本/哪页。
 
-完整索引/OCR/视觉/验收规则以 `source-processing.md` v1.1 为准；本节只写编排。
+完整索引/OCR/视觉/验收规则以 `source-processing.md` v1.2 为准；本节只写编排（书籍入库整本定位OCR例外见其§0.1）。
 
 ### 4.7 库内 gap → 外部发现
 
@@ -195,7 +195,7 @@ open
 3. 外部发现按 `source-intake` 的渠道/robots/许可规则；
 4. 候选仍用软评分（权威/领域/覆盖/版次/可得性），不自动购买/下载；
 5. 用户确认后才 acquire；标准走官方；
-6. 新源入库后只做 T1/T2 skeleton；读页按需，不因“补源”读整本；
+6. 新源入库后只做 T1/T2 skeleton；读页按需，不因“补源”读整本（书籍入库按 `source-processing.md` §0.1 的定位 OCR 例外）；
 7. 回填 `source_ref`，并把原 gap 关闭或标 `deferred`；
 8. 无合适源 → `gap`/`deferred`，不硬答。
 

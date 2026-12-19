@@ -40,7 +40,7 @@
 
 ### 1.4 缓存
 
-- 缓存位置：`external/_derived/standards-index/retrieval-cache.jsonl`
+- 缓存位置：本地派生索引的检索缓存文件（路径由本地实现决定）
 - 只缓存**已回源**的结果；未回源的候选不缓存成结论。
 - 字段：query、intent、candidate_sources、selected_sources、source_id、locator、authority_grade、quote、conclusion、status、checked、next_check。
 - 没有合适候选 → 回答“没有直接源”，不返回最近标准；
@@ -52,7 +52,7 @@
 缓存接口 `get / put / list` 是行为约定；具体命令/实现由本地工具提供，不随公共仓库发布。
 
 - `get` 先精确归一，再做包含匹配；
-- 语义同义（“接地电阻” vs “接地阻抗”）由 agent 判断缓存是否适用；不硬编码同义词表。
+- 领域同义术语（由本地 profile 提供，例如同一物理量的不同叫法）由 agent 判断缓存是否适用；不硬编码同义词表。
 
 ## 3. 示例：一次查询
 

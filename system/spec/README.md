@@ -6,6 +6,8 @@
 
 - [顶层设计](design.md)
 - [脱敏规则](sanitization.md)
+- [公共术语与边界](glossary.md)
+- [内部源处理：公共边界与层模型](internal-source.md)
 - [外部源统一索引模型](source-index-model.md)
 - [外部源清单 Schema](source-catalog-schema.md)
 - [外部源获取与处理](source-intake.md)
@@ -25,9 +27,10 @@
 - [外部源 ID 生命周期](source-id-lifecycle.md)
 - [本地源清单扫描](source-inventory.md)
 
-## 待迁
+## 边界
 
-- 后续 workbench / library 规范单独分组。
+- 本目录的 `internal-source.md` 只给公共边界/处理逻辑，不含任何私有记录或接口实现承诺。
+- 后续 workbench / library 的其它通用规范可单独分组再发布；本版不新增机器 schema/templates。
 
-这些文件从私有规范脱敏后分批迁入。  
+这些文件是私有规范的去个人化公共投影，不是私有库的整目录复制。
 每条规范都应区分“公共规则”和“私有 profile 值”。

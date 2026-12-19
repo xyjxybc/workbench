@@ -1,7 +1,7 @@
-# 外部源统一索引模型 v1.1
+# 外部源统一索引模型 v1.2
 
-`2026-12-14` · 适用于所有外部源，不只书籍/标准。  
-本文件回答“建什么索引、locator 是什么、谁来决定结构”；加工细节见 `source-processing.md` v1.1，定档见 `source-grading.md` v3.1。
+`2026-12-19` · 适用于所有外部源，不只书籍/标准。  
+本文件回答“建什么索引、locator 是什么、谁来决定结构”；加工细节见 `source-processing.md` v1.2，定档见 `source-grading.md` v3.1。
 
 ## 1. 为什么需要统一模型
 
@@ -44,7 +44,7 @@
 - 只有被查询且值得复用的段才升 T2 summary/T3；
 - 未访问段保持 T2 skeleton。
 
-这样避免整本 OCR、整本页图、Agent 读完整本书。
+这样避免查询期整本读；**书籍入库例外**：扫描书按 `source-processing.md` §0.1 先做整本**定位 OCR**得到可重建文本，再找目录→TOC；OCR仍非权威不成为引用依据，查询期仍按页窗；非书籍既有规则不变。
 
 ## 3. 索引条目统一字段
 
@@ -65,6 +65,8 @@
 ```
 
 没有 `locator` 的条目不是索引。
+
+`page-cache-policy.md` 的 `checked=render-only` 只属于页缓存账，**不是**上面索引入口/source_ref 的 `checked` 枚举值：它只表示按需阅读渲染，不表示已核，不能作为引用证据或升级 E1。
 
 ## 4. Agent 必须介入
 
@@ -118,6 +120,6 @@ Agent 做：
 ## 7. 与现有规范的关系
 
 - `source-intake.md`：许可/抓取/登记；`read` 只保留给课程/文章；
-- `source-processing.md`：T0–T5、OCR/视觉、T2 验收（v1.1）；
+- `source-processing.md`：T0–T5、OCR/视觉、T2 验收（v1.2）；
 - `source-grading.md`：S–G/领域/T/P；
 - 本文件：跨类型的索引模型与 Agent 责任。

@@ -42,7 +42,7 @@ registered  → active → retired
 1. 用户确认“退役并回收编号”；
 2. 检查：无 active 索引、无 source_ref、无 events/报告引用；
 3. 旧行写 `status=retired`、`retired_at`、`reason`、`old_sha256`、`recyclable=true`；
-4. 写 `internal/records/library/id-recycle-log.jsonl`：
+4. 在本地 records 写 ID 回收审计日志（具体路径由本地实现决定）：
    ```json
    {"id":"SRC-EXAMPLE-001","old_sha256":"...","retired_at":"...","recycled_at":"...","generation":2,"new_sha256":"...","approved_by":"user","reason":"residual"}
    ```

@@ -1,6 +1,6 @@
-# 外部源加工与索引规范 v1.1
+# 外部源加工与索引规范 v1.2
 
-`2026-12-14 v1.1 定稿` · 分工：`source-intake.md` 管 L0 采集/许可；本规范管 L1 加工/索引；下游模块属 L2 消费。
+`2026-12-19 v1.2`（书籍入库文本/OCR→目录流程）· 分工：`source-intake.md` 管 L0 采集/许可；本规范管 L1 加工/索引；下游模块属 L2 消费。
 
 ## 0. 定位
 
@@ -12,7 +12,29 @@ L2 消费层   package/probe 的 source_refs + 引用 + 可信状态
 
 原则：**原件只读；加工件可重建；locator 必填；页图/原生文本优先；OCR/ASR/视觉模型只是探针；没有源就不冒充权威。**
 
-跨类型索引（书/标准/图片/视频/音频/网页/数据集）的索引单位与 locator 见 `source-index-model.md` v1.1；本文件负责加工/T2 验收。
+跨类型索引（书/标准/图片/视频/音频/网页/数据集）的索引单位与 locator 见 `source-index-model.md` v1.2；本文件负责加工/T2 验收。
+
+## 0.1 书籍类入库（2026-12-19）
+
+**本节只约束书籍类；其他类型保持既有规则。** 书籍统一流程：
+
+```text
+有文本层 PDF / EPUB → 直接用已有文本
+无文本/扫描版 → 先做整本定位 OCR，得到文本
+        ↓
+在同一文本里做全本目录页探查（可在后文/错序）
+        ↓
+找到 → 建 TOC（来源页/locator/方法/置信）；找不到 → 充分探查后报告用户
+        ↓
+用目录做定位探针/T1–T2 skeleton → 按需后续处理
+```
+
+- 有文本层：PDF 文本层直接抽文本；EPUB 用 spine/nav；然后再找目录页，不先 OCR。
+- 扫描版：**先 OCR 再走同一套找目录/建目录/定位**，不单设“目录 OCR”特例；OCR 只作定位探针（`ocr-probe`），不成为权威正文，引用回原页图。
+- TOC 探查必须允许整本（目录可在后/错序），不能只查开头；用目录关键词、点线页码、短行+页码、题名等线索起候选并审查。
+- 未找到目录：先充分探查，**报告用户**（查过范围/方法/看到什么）；不静默跳过、不伪造目录；低置信候选不能冒充完成。
+- 建目录后按 T1/T2 skeleton/定位探针处理；T2 全文 summary 不因 OCR 自动生成。
+- **与旧 OCR 范围限制的关系**：书籍入库定位 OCR **替代**旧规则中关于页数/范围/成本上限的部分（“只渲染目录/版权页≤30页 / 正文不整本OCR”等），允许整本定位 OCR及可重建的按页派生文本。**不替代**“OCR不是权威、不是canonical引文”的规则：OCR仍为 `ocr-probe`，引用回原页图，不自动生成 T2 summary/T3/T4，也不把全量OCR派生文本收为canonical。非书籍既有范围限制不变。
 
 ## 1. 处理管线
 
@@ -62,10 +84,10 @@ T5 结构化：表格/公式/参数/图的结构化抽取（只按需要）
 ```
 
 - 批处理默认 T0/T1/T2(skeleton)，可选生成标题级 T3 skeleton；T2 summary/T3 verified 按真实查询按需；T4/T5 只对高风险/结构化需求；**不建全量全文/向量**。
-- 全量文本不复制；只存必要摘录/摘要 + locator。
+- 全量文本不复制；只存必要摘录/摘要 + locator（书籍入库定位 OCR 的按页派生缓存例外：可重建、非权威、非 canonical）。
 - 检索可用 SQLite FTS5/JSONL 关键词；FTS 是可重建缓存，不是 canonical。
 - locator 必填：无 page/time/section 的条目不算可引用索引。
-- 跨类型索引单位/字段见 `source-index-model.md` v1.1；本节的“目录”只是文本类的一种。
+- 跨类型索引单位/字段见 `source-index-model.md` v1.2；本节的“目录”只是文本类的一种。
 
 **T1/T2/T3 的边界（2026-12-14 修正）**：
 
@@ -117,7 +139,7 @@ T5 结构化：表格/公式/参数/图的结构化抽取（只按需要）
 
 ## 4. 页图/缓存
 
-- E1 证据页：`external/_derived/standards-pages/<std>/<pdf_page>.png`，保留。
+- E1 证据页：本地证据页缓存（`<evidence-cache>/<std_id>/<pdf_page>.png`，具体路径由本地实现决定），保留。
 - E2 可重算页：OCR/quote 可定位且源 hash 未变，可删。
 - E3 批量渲染：只进 `tmp`，不长期保留。
 - 页图/OCR/视觉缓存必须带：`source_sha256`、`pdf_page`、`quote`、`checked`、`engine/version`。
@@ -208,7 +230,7 @@ T5 结构化：表格/公式/参数/图的结构化抽取（只按需要）
 
 - 渲染页图：秒级/页，便宜，默认做。
 - 文本抽取：便宜，优先。
-- OCR：按页/按需；正文/证据页单 case ≤5 页；T1 目录页例外，每本 ≤30 页。
+- OCR：按页/按需；正文/证据页单 case ≤5 页；T1 目录页例外，每本 ≤30 页。**书籍入库按 §0.1：扫描书先整本定位 OCR，再找目录，不受≤30/≤5范围限制**。
 - ASR：贵，只在指定项目/需要核对原话时做。
 - 视觉模型：最贵，只做表格/复杂版面。
 - 索引：一次构建、查询便宜；包生成应查索引，不查 raw。
@@ -221,7 +243,7 @@ T5 结构化：表格/公式/参数/图的结构化抽取（只按需要）
 ## 10. 非目标
 
 - 不建全量全文/向量索引；
-- 不批量 OCR/ASR/视觉；
+- 不批量 OCR/ASR/视觉（**书籍入库按 §0.1：扫描书可先整本定位 OCR**；仍非权威）；
 - 不自动联网发现；
 - 不做逐页人工校对全库；
 - 不把页图/OCR 当权威替代原件。
@@ -238,7 +260,7 @@ T5 结构化：表格/公式/参数/图的结构化抽取（只按需要）
 | 类型 | T1 | T2 | 必须字段 |
 |---|---|---|---|
 | PDF 有文本/outline | 抽 outline/文本目录 | 章节/节 + page | `pdf_page`，可加 `printed_page` |
-| 扫描 PDF | 渲染目录/版权页 → OCR → **行列重建** | 有 page 的章/节段 | `printed_page` + `pdf_page` + OCR 页图 |
+| 扫描 PDF（书籍入库） | 按 §0.1 **先整本定位 OCR** → 用同一文本找目录页 → **行列重建** | 有 page 的章/节段 | `printed_page` + `pdf_page` + OCR 页图 |
 | EPUB | 解析 `nav/NCX` | 按 `href`/章节锚点建段 | `anchor`（不要求页码） |
 | 标准 | TOC + 条款 | 条款级 section + page | `std_no` + `section` + `pdf_page` |
 
@@ -275,7 +297,7 @@ source_id + title + section + locator(pdf_page/anchor) + summary + status
 
 ### 11.5 OCR 准则
 
-1. 只渲染目录/版权页，默认每本 ≤30 页；
+1. 非书籍目录页/版权页 OCR 默认每本 ≤30 页；书籍入库扫描件按 §0.1 先整本定位 OCR 再用同一文本找目录（不受此限）；
 2. OCR 后必须恢复“章节号-标题-页码”三列；不能只汇总整页文本；
 3. 页图保留为证据，OCR 仅定位；
 4. 解析失败 → `toc-page-only`，不生成空 T2；
@@ -299,6 +321,8 @@ t3_status: none|skeleton|verified
 checked: registered|ocr-probe|ocr-reviewed|visual-probe|page-image|original|verified|asr-probe|needs-vision
 ```
 
+`render-only` 是 `page-cache-policy.md` 的页缓存账专用值，不在上述索引入口/source_ref enumerated checked 中；仅表示按需阅读渲染、非已核证据。
+
 只有 `t1_status=toc-structured|outline|text-toc|epub-toc` 且 `t2_status=skeleton|summary|verified` 才能进入后续索引/引用阶段。
 
 ## 16. 预处理 vs 按需（v1.1）
@@ -315,11 +339,12 @@ T1 目录/粗索引
 T2 status=skeleton（title + locator + 页码范围）
 可选 T3 status=skeleton（仅标题术语）
 目录/版权页页图与 OCR 缓存
+（书籍扫描入库：按 §0.1 先整本定位 OCR 得可重建文本，再找目录→TOC）
 ```
 
 **不在入库阶段**：
 
-- 整本 OCR；
+- 整本 OCR（**书籍扫描入库例外：按 §0.1 先做整本定位 OCR**；其他仍不做）；
 - 整本页图；
 - 全量 T2 summary 摘要；
 - 全量 T3 术语/claim；
@@ -351,6 +376,7 @@ T2 status=skeleton（title + locator + 页码范围）
 
 - 不保存全量 OCR 正文作为库内 canonical；
 - OCR 文本可临时/派生保存，按页缓存；
+- 书籍入库的定位 OCR 可按页保存可重建派生文本，仍非权威、非 canonical 引文；
 - 页图是证据，T4 用；
 - 任何摘要/术语必须带 locator，能回页图；
 - 没有命中页图的摘要只能 `provisional`。
@@ -411,7 +437,7 @@ toc_pages: [...]
 toc_status: structured|page-only|missing
 ```
 
-**无 TOC 不是免做索引的理由；只是换方法，并标置信度。**
+**无 TOC 不是免做索引的理由；只是换方法，并标置信度。**（§11.5及目录 OCR 的“恢复三列”要求适用于目录提取结果，不用于限定所有 OCR 输出格式；OCR仍只作定位。）
 
 ## 14. OCR、视觉与审查
 
@@ -419,7 +445,7 @@ toc_status: structured|page-only|missing
 
 - OCR 只做定位/草稿，状态 `ocr-probe`；
 - 目录 OCR 可以自动抽取，但必须审查；
-- 正文不整本 OCR；
+- 普通按需处理不整本 OCR；**书籍入库扫描件按 §0.1 整本定位 OCR 后找目录**；
 - 任何 OCR 结果都要能回到页图。
 
 ### 14.2 审查
