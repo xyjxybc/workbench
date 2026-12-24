@@ -1,5 +1,7 @@
 # 外部源获取与登记规范
 
+> **v0.3.0（2026-12-24）起**：新增 `source-subsystem.md` 通用总纲。候选、取得、L0 登记、加工、active 的生命周期和用途资格边界如与本文旧表述冲突，以总纲为准；旧文仍待后续继续整合。
+
 `2026-12-15` · 适用于 `external/` 下的书、标准、图片、视频、网页、数据集等外部源。
 
 ## 0. 边界
@@ -74,9 +76,20 @@ status
 ## 5. 与其它规范
 
 - 准入：`source-admission.md`；
-- 选书：`source-selection.md`；
+- 选书：`source-admission.md` §8；
 - 权威：`source-grading.md`；
 - 加工：`source-processing.md`；
 - 索引：`source-index-model.md`；
 - 发现：`source-discovery.md`；
 - 页缓存：`page-cache-policy.md`。
+
+## 6. 本地源清单扫描（并入原 `source-inventory.md`，v0.3.0 起）
+
+原 `source-inventory.md` 的只读盘点说明并入本节。工具接口（行为约定）：输入根目录，输出清单 JSONL；可选计算 hash，具体实现由本地工具提供。
+
+输出字段：`path`、`name`、`type`（`video|transcript|document|image|archive|other`）、`ext`、`bytes`、`mtime`、可选 `sha256`。
+
+- 只读 metadata；默认不 hash（大目录更快）；
+- 跳过 `.git`、`.trash`、`$RECYCLE.BIN`、`__pycache__`；
+- 不联网、不登录、不解析字幕/视频；
+- 扫描结果只是清单，不是入库/正式加工；不带权威档/来源优先级，不替代 `source-processing.md` 与 `source-subsystem.md`。

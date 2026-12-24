@@ -2,7 +2,7 @@
 
 **Personal Workbench（个人工作台）** 的公开规范仓库：面向单用户、本机私有、由 Agent 长期协作的个人工作台，不预设用途。
 
-> 当前版本：`0.2.0`（tag：`spec-v0.2.0`，2026-12-19）
+> 当前版本：`0.3.0`（tag：`spec-v0.3.0`，2026-12-24）
 
 这里发布的是**通用架构、边界与处理逻辑**，不是私有库的整目录复制。真实数据、个人上下文、会话/报告、私有资料和可执行实现默认不在这里，clone 后也不能直接运行成产品。
 
@@ -39,7 +39,7 @@ Workbench 壳 / 本地工具
 
 - **Assistant（Agent）**：理解请求、选择模块与来源工具、组织输出；不拥有持久化业务数据，不替代本地记录。
 - **Workbench**：本地壳和视图组合层，渲染模块页面与来源工作区；壳不成为业务真源。
-- **Modules**：可复用的能力单元；通用定义不固化某个领域或用户状态。具体模块契约按后续版本发布。
+- **Modules**：可复用的能力单元；通用定义不固化某个领域或用户状态。首个模块抽象设计规范是 [`study-module-design-standard-v0.1.md`](system/spec/study-module-design-standard-v0.1.md)（学习模块 v0.1）；它是抽象设计说明，不是接口契约、schema 或可执行实现。
 - **Source subsystem**：外部源的许可、登记、加工、索引、检索与证据绑定；是一等子系统，不是模块。
 - **local records**：个人运行数据、反馈与历史，留在本地私有目录，不进公共仓库。
 - **用户上下文（user-context）**：跨模块的个人事实、偏好、目标与约束，本地私有；本仓库只说明边界，不定义或发布其字段、样例或 schema。
@@ -73,6 +73,14 @@ Workbench 壳 / 本地工具
 - 默认只读、少写入，不把推断当作事实；上下文进入哪次调用由本地策略决定；
 - 公共仓库只讨论边界，不收集、不承接、不导出任何使用者的真实数据。
 
+## v0.3.0 主要更新
+
+- 新增 [`学习模块设计规范 v0.1`](system/spec/study-module-design-standard-v0.1.md)：只讲学习模块的**抽象设计**——学习对象与职责、主线回合、证据→状态、教学优先、候选与理由、学习包与检查、问题库与节点参考、AI/用户/系统边界、事件与纠正、UI 语义/颜色/间距、验收矩阵。不是代码或接口文档，不含真实数据、具体领域和私有实现。
+- 正式纳入 2026-12-22/23 的外部源增量：`source-subsystem.md` 通用总纲、`source-learning-profile.md` 示例、标准 ID 与选书质量规则、重复规范合并（旧路径留短重定向）。原文件里的“未发布增量”标记现已归入本版。
+- 统一 v0.3.0 的版本/README/目录说明。学习模块规范只有设计原则，不代表已经交付可运行的学习产品。
+
+完整变更见 [`CHANGELOG.md`](CHANGELOG.md)，决策见 [`system/spec/changes/CR-20261224-03-public-v0.3-learning-module.md`](system/spec/changes/CR-20261224-03-public-v0.3-learning-module.md)。
+
 ## v0.2.0 主要更新
 
 - 重新明确 **Personal Workbench** 的定位、长期方向与 6–12 个月阶段目标（非承诺）；
@@ -87,11 +95,12 @@ Workbench 壳 / 本地工具
 
 1. 本 README 与 [`design.md`](system/spec/design.md)：整体定位、职责、边界；
 2. [`glossary.md`](system/spec/glossary.md)：先分清 license、authority、depth、source-layer 等不同轴；
-3. 来源生命周期：`source-intake.md` → `source-grading.md` → `source-admission.md` → `source-processing.md` → `source-index-model.md`；
-4. 外部源检索与发现：`retrieval-workflow.md`、`source-retrieval-plan.md`、`source-discovery.md`；
-5. 质量与缓存：`ocr-policy.md`、`page-cache-policy.md`、`retrieval-error-policy.md`；
-6. 内部源边界：[`internal-source.md`](system/spec/internal-source.md)；
-7. 变更与脱敏规则：`system/spec/changes/`、`system/spec/sanitization.md`。
+3. 学习模块设计：[`study-module-design-standard-v0.1.md`](system/spec/study-module-design-standard-v0.1.md)；
+4. 来源生命周期：`source-intake.md` → `source-grading.md` → `source-admission.md` → `source-processing.md` → `source-index-model.md`；
+5. 外部源检索与发现：`retrieval-workflow.md`、`source-retrieval-plan.md`、`source-discovery.md`；
+6. 质量与缓存：`ocr-policy.md`、`page-cache-policy.md`、`retrieval-error-policy.md`；
+7. 内部源边界：[`internal-source.md`](system/spec/internal-source.md)；
+8. 变更与脱敏规则：`system/spec/changes/`、`system/spec/sanitization.md`。
 
 完整目录见 [`system/spec/README.md`](system/spec/README.md)。这些文档是公共逻辑说明，不随仓库发布机器可读 schema、模板文件或可执行脚本；文件名含 `schema` 的文档只是人类可读的字段说明，不是机器接口承诺。
 
@@ -101,6 +110,7 @@ Workbench 壳 / 本地工具
 
 - 根目录骨架；
 - 通用架构、来源子系统规范、接口边界与处理逻辑说明；
+- 学习模块的抽象设计规范（只讲原则和边界，不含实现/schema/个人数据）；
 - 公共术语、范围与去个人化的内部源边界说明；
 - 公共变更记录。
 
@@ -143,6 +153,6 @@ git clone <repo>
 ## 版本与反馈
 
 - 版本号在 [`VERSION`](VERSION)；每次发布有公共 CR 与 [`CHANGELOG.md`](CHANGELOG.md)；
-- 当前标签：`spec-v0.1.0`（来源子系统基线）、`spec-v0.2.0`（本版）；
+- 当前标签：`spec-v0.1.0`（来源子系统基线）、`spec-v0.2.0`（上一版）、`spec-v0.3.0`（本版）；
 - 已发布的旧 tag 与原历史保留，不重写；旧版本含早期示例用语/旧布局示意，不代表当前规范。最新规范以当前 tag 为准；
 - 讨论、纠错和定位反馈请开 issue，并尽量写清：读到哪一节、哪个术语/边界有歧义、希望如何验证。**issue 是公开的**：只写公开章节/术语与期望，不要贴个人上下文、会话/报告、私有路径、原件长摘录或凭据；可用脱敏后的最小复现。

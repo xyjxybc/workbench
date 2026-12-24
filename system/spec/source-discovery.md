@@ -1,5 +1,7 @@
 # 需求驱动的外部源发现 v1.2
 
+> **v0.3.0（2026-12-24）起**：新增 `source-subsystem.md` 通用总纲。其对象层/需求驱动边界如与本文旧表述冲突，以总纲为准；旧文仍待后续继续整合。
+
 `2026-12-15 v1.2 定稿` · 目标：把“模块提出需求 → 找源 → 获取 → 索引 → 回填”做成可重复流程，而不是一次性筛库存。
 本文件是**编排层**；许可/抓取/文件规范仍以 `source-intake.md` 为准，加工/索引以 `source-processing.md` 为准。
 
@@ -278,7 +280,7 @@ question → need → candidate(s) → decision → file → TOC → source_ref(
 - `source-intake.md`：许可、抓取、文件登记仍按它；
 - `source-processing.md`：TOC/segments/source_ref 仍按它；
 - 本文件只补“需求→发现→决策→获取→回填”的编排；
-- 旧 `source-inventory` 只做清单，不再当选书流程。
+- 旧 `source-inventory` 已并入 `source-intake.md` §6，只做清单，不再当选书流程。
 
 ## 11. 默认规则（v1.0）
 

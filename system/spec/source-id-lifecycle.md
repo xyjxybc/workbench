@@ -1,5 +1,7 @@
 # 外部源 ID 生命周期与编号回收 v1.0
 
+> **v0.3.0（2026-12-24）起**：新增 `source-subsystem.md` 通用总纲。候选与登记后状态的自下而上顺序如与本文旧表述冲突，以总纲为准；旧文仍待后续继续整合。
+
 `2026-12-14` · 适用于 `SRC-*`、`STD-*` 及后续外部源 ID。  
 目标：ID 是入库后的唯一身份，但**退役/坏源的编号不能悄悄复用**。
 
@@ -25,7 +27,7 @@ registered  → active → retired
 4. **软退役可回收**：登记后从未 active、无索引、无 source_ref、无外部引用，经用户确认后可回收。
 5. **回收必须留旧账**：旧行保留，写 `recycled_from/recycled_at/generation`；新行同 ID、`generation+1`。
 6. **默认不回收**：优先给新源新 ID；只有用户明确要求“回收这个编号”才做。
-7. **标准同样适用**：`standard-id-policy.md` 的“active/cited ID 不重置”优先；只有软退役标准可回收。
+7. **标准同样适用**：本规范 §8 的“active/cited ID 不重置”优先；只有软退役标准可回收。
 
 ## 3. 退役判定
 
@@ -53,7 +55,7 @@ registered  → active → retired
 ## 5. 与现有规则
 
 - `source-intake.md`：登记/许可/raw 只读；
-- `standard-id-policy.md`：标准 ID 稳定；本规范只允许 soft-retired 标准回收；
+- 本规范 §8：标准 ID 稳定；本规范只允许 soft-retired 标准回收；
 - `source-processing.md`：T1/T2 状态；退役源不参与索引；
 - `source-grading.md`：退役不影响权威档。
 
@@ -68,3 +70,24 @@ registered  → active → retired
 - 不把 hard-retired ID 给新源；
 - 不在无审计日志时改 ID；
 - 不批量回收。
+
+## 8. 标准 ID 专则（并入原 `standard-id-policy.md`，v0.3.0 起）
+
+- **ID 是稳定键，不是标准有效性**：不重置，只做 canonical 映射。标准被代替/废止不改原 ID。
+- **同一 `std_no` 默认拒绝再次登记**；确需保留重复时，须显式允许并记原因。新增前查 `std_no` + 版本 + sha + 替代关系。
+- **重复记录不删**：重复行保留并写 `canonical_id` 指向主记录，当前视图隐藏重复行；不要为了连续编号迁移既有 ID。
+- 当前核心视图只列 canonical 记录；候选、草案、无全文等非现行记录不混入当前核心清单。重复记录不能算标准作废；`metadata-only` 只表示没有全文，不是标准失效。编号空洞不是错误。
+
+### 8.1 标准记录状态词（不是来源生命周期状态）
+
+| 状态 | 含义 |
+|---|---|
+| `candidate` | 只登记题录，未取全文 |
+| `fetched` | 文件已入库 |
+| `approved` | 用户批准，可用于能力/结论 |
+| `duplicate` | 同标准/同版重复；用 `canonical_id` 指向正式记录 |
+| `draft` | 草案/征求意见，不按正式标准引用 |
+| `metadata-only` | 官方不提供全文，仅题录 |
+| `retired` | 标准被代替/废止（标准状态，不是删除 ID） |
+
+具体编号/账本由本地元数据维护，不写入公共规范。
